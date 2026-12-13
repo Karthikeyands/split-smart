@@ -14,6 +14,9 @@ export const processExpenseLogic = (expense) => {
         return participant;
     });
 
+    // Keep the generated ids on the expense so history and dashboards can find new friends.
+    expense.splits = finalizedSplits;
+
     let shareMap = [];
 
     if (splitType === 'EQUAL') {
